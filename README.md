@@ -1,214 +1,149 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="MacUpdate banner: native macOS 14+ Swift 6 menu bar app monitoring Homebrew, npm, pnpm, macOS, and App Store updates" src="assets/hero-light.svg" width="840">
-</picture>
+<img src="assets/AppIcon-1024.png" alt="MacUpdate app icon" width="64" height="64">
 
 # MacUpdate
 
-**MacUpdate monitors Homebrew, npm, pnpm, macOS system, and Mac App Store updates from your menu bar and launches guided Terminal upgrades on demand. Built for macOS developers, it consolidates five update checks into one zero-dependency native app without storing elevated credentials.**
+Monitor Homebrew, npm, pnpm, macOS, and App Store updates from your menu bar and launch guided Terminal upgrades on demand.
 
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000.svg)](#quick-start)
-[![Swift 6.0](https://img.shields.io/badge/Swift-6.0-F05138.svg)](#architecture)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-informational.svg)](#quick-start)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![macOS 14+ · Swift 6](https://img.shields.io/badge/macOS_14%2B-Swift_6-000000.svg?style=flat-square)](#quick-start)
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Security](SECURITY.md) · [Contributing](#contributing)
 
-</div>
+<br>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui-popover-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/ui-popover-light.svg">
+  <img alt="MacUpdate macOS menu bar strip with teal open-hexagon count badge and centered 350pt SwiftUI popover showing 6 available updates across Homebrew Formulae, npm, pnpm, macOS System, and Mac App Store, with Update All in Terminal and 4h check interval controls" src="assets/ui-popover-light.svg" width="840">
+</picture>
+
+</div>
 
 ## Why MacUpdate?
 
-macOS developers spend time running five separate update commands across Homebrew, Node package managers, Apple's system updater, and the Mac App Store. Standard background checks also miss global tools installed inside user-managed Node runtimes such as nvm, volta, fnm, and asdf.
+Checking Homebrew, global Node tools, macOS system updates, and Mac App Store apps requires five separate commands. Standard background scripts also miss packages installed inside user-managed Node runtimes and repeat desktop alerts across scheduled runs. MacUpdate consolidates update discovery into one menu bar popover and opens macOS Terminal for upgrades only when you trigger them.
 
-Instead of polling five CLI tools by hand or storing elevated credentials inside an opaque background updater, you review every pending update from a single menu bar popover. MacUpdate alerts you once per new package version and opens interactive Terminal upgrade scripts only when you choose to run them.
+## Highlights
 
----
-
-## Key Features
-
-| Feature | What It Does | Why It Matters |
-|---|---|---|
-| **Menu Bar Status** | Runs quietly in your macOS menu bar with a checkmark when current and a live update count when packages wait. | Keeps update visibility at a glance without cluttering your Dock. |
-| **Parallel Ecosystem Checks** | Queries Homebrew formulae and casks, npm, pnpm, macOS system updates, and Mac App Store apps concurrently, skipping tools you have not installed. | Completes full scans quickly without failing on unused package managers. |
-| **Node Runtime Awareness** | Resolves user-managed Node environments including nvm, volta, fnm, and asdf ahead of system defaults. | Reports the exact global packages active in your interactive shell. |
-| **Deduplicated Desktop Alerts** | Notifies you once per newly available package version and suppresses repeat alerts after temporary network or tool errors. | Prevents notification storms across scheduled background checks. |
-| **Guided Terminal Upgrades** | Opens macOS Terminal with an interactive upgrade script for all outdated ecosystems or an individual manager, never saving passwords. | Keeps system password prompts transparent and removes temporary scripts after exit. |
-| **Configurable Schedule** | Supports one-hour, four-hour, twelve-hour, or twenty-four-hour check intervals and native Launch at Login from the popover. | Adapts background polling to your workflow using native macOS controls. |
-
----
+<table>
+  <tr>
+    <td width="50%"><strong>Five Package Sources in One View</strong><br>Scans Homebrew formulae/casks, npm, pnpm, macOS updates, and the App Store in parallel, skipping missing tools.</td>
+    <td width="50%"><strong>User-Managed Node Detection</strong><br>Resolves global packages inside nvm, volta, fnm, asdf, and pnpm directories ahead of system paths.</td>
+  </tr>
+  <tr>
+    <td width="50%"><strong>Deduplicated Desktop Alerts</strong><br>Notifies once per newly discovered package version and preserves alert state across transient tool failures.</td>
+    <td width="50%"><strong>Ephemeral Terminal Upgrades</strong><br>Runs interactive upgrades in Terminal.app from a temporary self-deleting script without storing credentials.</td>
+  </tr>
+</table>
 
 ## Quick Start
 
 **Prerequisites:** macOS 14.0 or later and Swift 6.0 or later (Apple Command Line Tools are sufficient; full Xcode is not required).
 
-Build, install, and launch MacUpdate in three steps:
+1. **Clone the repository:**
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/devttyac/mac-update.git && cd mac-update
+```
 
-# 2. Build and install /Applications/MacUpdate.app
+2. **Build and install the menu bar bundle:**
+
+```bash
 ./scripts/build-app.sh --install
+```
 
-# 3. Launch the menu bar app
+3. **Launch MacUpdate:**
+
+```bash
 open /Applications/MacUpdate.app
 ```
 
-**Expected result:** `MacUpdate.app` launches in your menu bar with no Dock icon, runs its first check after one second, and displays either a monochrome checkmark or an adaptive teal icon with the pending update count.
+MacUpdate launches in the menu bar with no Dock icon, waits one second before its first scan, and displays either an up-to-date checkmark or an adaptive teal icon with the pending update count.
 
-- **Persistent code signing (optional):** By default, `./scripts/build-app.sh` ad-hoc signs the bundle (`CODESIGN_IDENTITY="-"`). Pass a persistent signing identity to preserve macOS notification and Login Item permissions across rebuilds:
+- **Persistent code signing (optional):** `./scripts/build-app.sh` defaults to ad-hoc signing (`CODESIGN_IDENTITY="-"`). Pass a persistent signing identity to preserve macOS notification and Login Item permissions across rebuilds:
 
 ```bash
 CODESIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./scripts/build-app.sh --install
 ```
 
-- **Verify with the test suite:** `Package.swift` defines `MacUpdateTests` as an `.executableTarget` running 17 built-in tests:
-
-```bash
-swift run MacUpdateTests
-```
-
-Expected output:
-
-```text
-Summary: 17/17 tests passed
-```
-
-- **Unbundled execution note:** Running `swift run MacUpdate` launches the bare binary without an `.app` bundle, which disables native macOS notifications and Launch at Login.
-
----
+- **Test suite verification:** `Package.swift` defines `MacUpdateTests` as an executable target under `Tests/MacUpdateCoreTests`. Run `swift run MacUpdateTests` to execute the suite.
+- **Unbundled execution note:** Running `swift run MacUpdate` outside an `.app` bundle disables `UNUserNotificationCenter` alerts and `SMAppService.mainApp` Login Item registration.
 
 ## Architecture
 
 ```mermaid
 graph LR
-  accDescr: Menu bar popover and scheduled check timer trigger the parallel checker engine across Homebrew, softwareupdate, mas, and Node path discovery for npm and pnpm, feeding deduplicated macOS notifications and an upgrade script generator that launches interactive Terminal.app.
-  Popover["Menu Bar Popover"] --> Engine["Parallel Checker Engine"]
-  Timer["Scheduled Check Timer"] --> Engine
-  Engine -->|withTaskGroup| Sys["Homebrew, softwareupdate, mas"]
-  Engine -->|withTaskGroup| Node["Node Path Discovery"]
-  Node -->|nvm / volta / fnm / asdf| JS["npm and pnpm"]
-  Sys --> Notify["Deduplicated macOS Notifications"]
-  JS --> Notify
-  Sys --> Script["Upgrade Script Generator"]
-  JS --> Script
-  Script --> Term["Interactive Terminal.app"]
+  accDescr: MacUpdate routes scheduled and manual checks from the SwiftUI MenuBarExtra UI through UpdateCoordinator and ShellCommandRunner to five package manager CLIs, sanitizes untrusted output, deduplicates notifications, and executes upgrades in Terminal.app via 0700 temporary scripts.
+
+  subgraph UI["macOS Menu Bar UI"]
+    MenuBar["MenuBarExtra and StatusIcon"]
+    Popover["MenuContentView and ViewModel"]
+    Notify["NotificationService and Deduplicator"]
+  end
+
+  subgraph Core["Sandboxed Check Core"]
+    Coord["UpdateCoordinator TaskGroup"]
+    Checkers["5 Package Checkers"]
+    Runner["ShellCommandRunner and TextSanitizer"]
+  end
+
+  subgraph OS["External OS Boundary"]
+    CLIs["Package Manager CLIs"]
+    Term["Terminal.app Upgrade Script"]
+  end
+
+  Popover -->|checkNow| Coord
+  Coord -->|parallel async| Checkers
+  Checkers -->|allowlisted env| Runner
+  Runner -->|timeout and 4MB cap| CLIs
+  CLIs -->|sanitized snapshot| Popover
+  Popover -->|icon state| MenuBar
+  Popover -->|newly outdated| Notify
+  Popover -->|0700 command script| Term
 ```
+*Figure: Two-zone trust boundary separating SwiftUI state and sandboxed output parsing (`ShellCommandRunner` + `TextSanitizer`) from external package CLIs and user-triggered `Terminal.app` execution.*
 
-*MacUpdate checks native and Node-based package managers in parallel, deduplicates macOS notifications, and launches a guided upgrade script in Terminal.app.*
+MacUpdate builds under Swift 6.0 for macOS 14+ with zero third-party SwiftPM dependencies across two products: `MacUpdateCore` and `MacUpdate`.
 
-MacUpdate (`v0.1.0`) compiles under Swift 6.0 for macOS 14+ using Apple system frameworks only and zero third-party SwiftPM dependencies. Data flows through five stages:
-
-1. **Lifecycle and Scheduling (`MacUpdateApp` to `UpdateViewModel`):** `MacUpdateApp` defines a SwiftUI `MenuBarExtra` window. On launch, `UpdateViewModel` loads the persisted interval from `UserDefaults`, reads `SMAppService.mainApp` status when bundled, waits one second before the first check, and runs a periodic timer.
-2. **Concurrent Discovery (`UpdateCoordinator` to `ShellCommandRunner`):** `UpdateViewModel.checkNow()` checks `ShellCommandRunner.systemSearchPaths()` for `topgrade` and invokes `UpdateCoordinator.checkAll()`, dispatching all five `PackageChecker` implementations concurrently under `withTaskGroup`.
-3. **Snapshot and Rendering (`UpdateSnapshot` to `StatusIconRenderer` and `MenuContentView`):** Normalized package results assemble into an `UpdateSnapshot`. `StatusIconRenderer` draws an 18x18 CoreGraphics open-hexagon menu bar icon (template checkmark when current; adaptive dark/light teal icon with upward arrow and monospaced count when updates exist) and populates the 350pt `MenuContentView` popover.
-4. **Deduplicated Notifications (`NotificationDeduplicator` to `NotificationService`):** `NotificationDeduplicator` compares `manager|name|latestVersion` fingerprints against prior state—preserving fingerprints for managers in `failedManagers` across transient errors—before `NotificationService` posts native `UNNotificationRequest` banners via `UNUserNotificationCenter`.
-5. **Interactive Upgrade Handoff (`TerminalLauncher`):** When you trigger Upgrade All or a per-manager action, `TerminalLauncher` writes an atomic `0o700` `.command` script inside a `0o700` per-app temporary directory and launches `/System/Applications/Utilities/Terminal.app` via `NSWorkspace.shared.open`.
+1. **Lifecycle and scheduling:** `MacUpdateApp` presents a SwiftUI `MenuBarExtra` window backed by `UpdateViewModel`, which loads saved intervals, reads Login Item status when bundled, and triggers periodic scans.
+2. **Concurrent discovery:** `UpdateCoordinator.checkAll()` executes all five `PackageChecker` implementations concurrently under `withTaskGroup` and assembles an `UpdateSnapshot`.
+3. **Status rendering:** `StatusIconRenderer` draws the 18×18 menu bar icon and `MenuContentView` lists outdated packages grouped by manager inside a 350pt popover.
+4. **Deduplicated alerts:** `NotificationDeduplicator` tracks `manager|name|latestVersion` fingerprints—retaining entries for any manager in `failedManagers`—before `NotificationService` posts banners.
+5. **Interactive upgrade handoff:** `TerminalLauncher` generates an ephemeral `.command` script (using `topgrade` when present on system search paths, or sequential manager commands) and opens `Terminal.app`.
 
 <details>
-<summary>Checkers, settings, build flags, and Node PATH precedence</summary>
+<summary>Engineering safeguards, configuration, and Node PATH precedence</summary>
 
-#### Supported Package Checkers
-
-| Manager | Categories | Discovery Command | Timeout | Behavior |
-|---|---|---|---|---|
-| **Homebrew** (`BrewChecker`) | Formulae, Casks | `brew update --quiet` then `brew outdated --json=v2` | `120s` | Sets `HOMEBREW_NO_AUTO_UPDATE=1` during outdated inspection and skips pinned formulae. |
-| **npm** (`NpmChecker`) | Global packages | `npm outdated -g --depth=0 --json` | `90s` | Accepts exit codes `0` and `1` (disambiguates errors via empty `stdout` and JSON error envelopes). |
-| **pnpm** (`PnpmChecker`) | Global packages | `pnpm outdated -g --format json` | `90s` | Preserves `PNPM_HOME` or falls back to `~/Library/pnpm` when present. |
-| **macOS System** (`SoftwareUpdateChecker`) | OS & security updates | `/usr/sbin/softwareupdate --list` | `120s` | Runs with minimal system `PATH`; upgrades run via `sudo softwareupdate -i -a` in `Terminal.app`. |
-| **Mac App Store** (`MasChecker`) | App Store apps | `mas outdated` | `90s` | Uses a linear-time parser that tolerates parentheses inside app titles. |
-
-MacUpdate silently skips optional CLIs (`brew`, `npm`, `pnpm`, `mas`) when they are absent from the resolved search paths.
-
-#### Build Script (`scripts/build-app.sh`)
-
-| Flag / Variable | Default | Purpose |
+| Control / Setting | Implementation | Behavior |
 |---|---|---|
-| `--install` | *(off)* | Copies the built `MacUpdate.app` bundle to `/Applications/MacUpdate.app`. |
-| `--help`, `-h` | — | Prints build script usage and exits. |
-| `CODESIGN_IDENTITY` | `-` (ad-hoc) | Signing identity passed to `codesign`. Built `Info.plist` sets `io.github.devttyac.mac-update` and `LSUIElement = true`. |
+| Environment allowlist | `ShellCommandRunner.sanitizedEnvironment` | Strips inherited variables except `HOME`, `USER`, `LOGNAME`, `SHELL`, `TMPDIR`, `LANG`, `TERM`, `PNPM_HOME`, `NVM_DIR`, proxy keys, `LC_*`, and `HOMEBREW_*`. |
+| Timeout and cancellation | `ShellCommandRunner` (`90s` / `120s`) | Sends `SIGTERM`, waits `2s`, escalates to `SIGKILL`, propagates Swift task cancellation, and caps `stdout`/`stderr` at `4 MiB` per stream. |
+| Output sanitization | `TextSanitizer.clean` | Strips ANSI escapes, Unicode bidi override/isolate controls (`U+202A–U+202E`, `U+2066–U+2069`), and ASCII control characters before UI or notification display. |
+| Ephemeral upgrade scripts | `TerminalLauncher.runInTerminal` | Creates a `0o700` `io.github.devttyac.mac-update` directory and `0o700` `.command` script with `trap 'command rm -f -- "$0"' EXIT`. |
+| Check cadence | `MacUpdate.checkIntervalHours` | Persisted in `UserDefaults` across `1`, `4`, `12`, and `24` hours (defaults to `4`). |
+| Login Item registration | `SMAppService.mainApp` | Registers or unregisters Launch at Login natively for bundled `.app` builds without custom LaunchAgent plists. |
 
-#### Persisted Preferences
+**Package checkers and commands:**
 
-| Key / API | Default | Values / Scope | Purpose |
+| Checker | Discovery Command | Timeout | Notes |
 |---|---|---|---|
-| `MacUpdate.checkIntervalHours` (`UserDefaults`) | `4` (`4h`) | `1`, `4`, `12`, `24` | Background update check cadence in hours. |
-| `SMAppService.mainApp` | *(system status)* | Bundled `.app` only | Registers or unregisters Launch at Login without custom LaunchAgent plists. |
+| `BrewChecker` | `brew update --quiet` then `brew outdated --json=v2` | `120s` | Sets `HOMEBREW_NO_AUTO_UPDATE=1` during inspection and skips pinned formulae. |
+| `NpmChecker` | `npm outdated -g --depth=0 --json` | `90s` | Accepts exit codes `0` and `1`; inspects stderr and JSON error envelopes for failures. |
+| `PnpmChecker` | `pnpm outdated -g --format json` | `90s` | Falls back to `~/Library/pnpm` for `PNPM_HOME` when unset. |
+| `SoftwareUpdateChecker` | `/usr/sbin/softwareupdate --list` | `120s` | Uses minimal system `PATH`; upgrades run via `sudo softwareupdate -i -a` in `Terminal.app`. |
+| `MasChecker` | `mas outdated` | `90s` | Parses `<id> <name> (<current> -> <latest>)` safely when app titles contain parentheses. |
 
-#### Node Version Manager `PATH` Precedence
-
-`ShellCommandRunner.nodeSearchPaths` prepends user tool directories ahead of `/opt/homebrew/bin` and system directories in this order:
-
-1. `nvm` active default (`~/.nvm/alias/default`) or highest semver directory under `~/.nvm/versions/node`
-2. `~/.volta/bin`
-3. `~/.fnm/current/bin`
-4. `~/.asdf/shims`
-5. `~/Library/pnpm/bin` and `~/Library/pnpm`
-6. `~/.local/bin`
-7. System paths (`/opt/homebrew/bin`, `/opt/homebrew/sbin`, `/usr/local/bin`, `/usr/bin`, `/bin`, `/usr/sbin`, `/sbin`)
+**Node search path precedence (`ShellCommandRunner.nodeSearchPaths`):** `~/.nvm` (`alias/default` or highest semver under `~/.nvm/versions/node`), `~/.volta/bin`, `~/.fnm/current/bin`, `~/.asdf/shims`, `~/Library/pnpm/bin`, `~/Library/pnpm`, `~/.local/bin`, then system directories (`/opt/homebrew/bin`, `/opt/homebrew/sbin`, `/usr/local/bin`, `/usr/bin`, `/bin`, `/usr/sbin`, `/sbin`).
 
 </details>
-
-<details>
-<summary>Engineering safeguards and subprocess isolation</summary>
-
-#### Environment Allowlist (`ShellCommandRunner.sanitizedEnvironment`)
-
-`ShellCommandRunner` strips all inherited process environment variables except:
-
-- **Session and locale:** `HOME`, `USER`, `LOGNAME`, `SHELL`, `TMPDIR`, `LANG`, `TERM`, `LC_*`
-- **Package managers:** `PNPM_HOME`, `NVM_DIR`, `HOMEBREW_*`
-- **Proxy configuration:** `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `ALL_PROXY`, `http_proxy`, `https_proxy`, `no_proxy`, `all_proxy`
-
-#### Subprocess, UI, and Script Controls
-
-| Control | Implementation | Behavior |
-|---|---|---|
-| Timeout escalation | `ShellCommandRunner` (`90s` / `120s`) | Sends `SIGTERM`, waits `2s`, then escalates to `SIGKILL`. |
-| Task cancellation | `withTaskCancellationHandler` | Propagates Swift structured concurrency cancellation directly to running child processes. |
-| Pipe memory cap | `readCapped` (`4 MiB` per pipe) | Reads `stdout` and `stderr` in `65,536`-byte chunks up to `4 MiB` per stream. |
-| Output sanitization | `TextSanitizer.clean` | Strips ANSI escapes, Unicode bidi override/isolate controls, and ASCII control characters before rendering. |
-| Ephemeral upgrade scripts | `TerminalLauncher.runInTerminal` | Writes `0o700` `.command` scripts inside a `0o700` `io.github.devttyac.mac-update` temp directory with `trap 'command rm -f -- "$0"' EXIT`. |
-
-</details>
-
----
-
-## FAQ
-
-<details>
-<summary>Do I need full Xcode installed to build MacUpdate?</summary>
-
-No. macOS 14.0+ and Swift 6.0+ from Apple's Command Line Tools are sufficient to run `./scripts/build-app.sh --install` and `swift run MacUpdateTests`.
-
-</details>
-
-<details>
-<summary>Why do notifications or Launch at Login reset after rebuilding?</summary>
-
-`./scripts/build-app.sh` defaults to ad-hoc code signing (`CODESIGN_IDENTITY="-"`), which changes the bundle signature on every rebuild. Pass a persistent signing identity (`CODESIGN_IDENTITY="Developer ID Application: ..." ./scripts/build-app.sh --install`) so macOS retains permissions across rebuilds.
-
-</details>
-
-<details>
-<summary>How does MacUpdate detect topgrade?</summary>
-
-`UpdateViewModel.detectTopgrade()` checks `ShellCommandRunner.systemSearchPaths()` only and does not scan `~/.cargo/bin`. When `topgrade` exists in a system search path, Upgrade All runs `topgrade`; otherwise `TerminalLauncher` runs active package manager commands sequentially.
-
-</details>
-
----
 
 ## Contributing
 
 1. Fork the repository and create a feature branch (`git checkout -b feat/your-change`).
-2. Run `swift run MacUpdateTests` (`17/17 tests passed`) and verify `./scripts/build-app.sh` succeeds.
-3. Open a pull request describing the change, affected modules, and observed test output.
+2. Run `swift run MacUpdateTests` and verify `./scripts/build-app.sh` completes cleanly.
+3. Open a pull request describing the change and affected components.
 
 ## License
 
@@ -216,4 +151,6 @@ Released under the [MIT License](LICENSE). Copyright (c) 2026 Aaron Chan.
 
 ## Security
 
-For supported versions, vulnerability reporting instructions, and scope boundaries, read [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md) for supported versions, vulnerability reporting instructions, and scope boundaries.
+
+<!-- readme-craft:style=product-gallery palette=neutral-surface layout=centered-gallery diagram=mermaid-subgraph -->

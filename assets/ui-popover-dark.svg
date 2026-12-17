@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="title-dark desc-dark">
+  <title id="title-dark">MacUpdate menu bar popover preview (Dark Mode)</title>
+  <desc id="desc-dark">macOS menu bar strip showing the teal open-hexagon icon with count 6 and a centered 350pt dark-mode popover listing 6 available updates across Homebrew Formulae, npm, pnpm, macOS System, and Mac App Store, with Update All in Terminal and interval controls.</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="popover-shadow-dark" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#010409" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Outer neutral dark backdrop -->
+  <rect width="840" height="420" rx="10" fill="url(#bg-dark)"/>
+  <rect x="0.5" y="0.5" width="839" height="419" rx="9.5" fill="none" stroke="#30363D"/>
+
+  <!-- Top macOS menu bar strip -->
+  <path d="M 10 0 H 830 A 10 10 0 0 1 840 10 V 26 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#161B22"/>
+  <line x1="0" y1="26" x2="840" y2="26" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Subtle left-side menu bar chrome indicators -->
+  <circle cx="18" cy="13" r="4" fill="#30363D"/>
+  <rect x="32" y="10" width="46" height="6" rx="3" fill="#21262D"/>
+  <rect x="88" y="10" width="28" height="6" rx="3" fill="#21262D"/>
+  <rect x="126" y="10" width="24" height="6" rx="3" fill="#21262D"/>
+
+  <!-- Right-aligned MacUpdate open-hexagon icon + "6" monospaced count badge -->
+  <rect x="778" y="3" width="48" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <g transform="translate(783, 4)">
+    <!-- Open hexagon C-shape from StatusIcon.swift -->
+    <path d="M 13.83 5.55 L 8.2 2.3 L 2.57 5.55 L 2.57 12.05 L 8.2 15.3" fill="none" stroke="#00D6C7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bottom-right teal badge circle with upward arrow -->
+    <circle cx="13.0" cy="13.0" r="3.8" fill="#00D6C7"/>
+    <path d="M 13.0 15.0 L 13.0 11.0 M 11.4 12.6 L 13.0 11.0 L 14.6 12.6" fill="none" stroke="#0D1117" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="807" y="17" class="mono" font-size="11.5" font-weight="600" fill="#E6EDF3">6</text>
+
+  <!-- Centered 350pt-proportioned macOS popover window -->
+  <g filter="url(#popover-shadow-dark)">
+    <rect x="245" y="32" width="350" height="380" rx="12" fill="#161B22"/>
+  </g>
+  <rect x="245" y="32" width="350" height="380" rx="12" fill="none" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="259" y="57" class="sans" font-size="13.5" font-weight="600" fill="#E6EDF3">6 Updates Available</text>
+  <text x="259" y="72" class="sans" font-size="10.5" fill="#9BA3AE">Last checked 12:30 PM</text>
+
+  <!-- Refresh icon button -->
+  <rect x="555" y="45" width="26" height="22" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <path d="M 572.5 54.5 A 4.8 4.8 0 1 0 572.2 58.2" fill="none" stroke="#E6EDF3" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M 570.3 54.5 H 573.0 V 51.8" fill="none" stroke="#E6EDF3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Divider 1 -->
+  <line x1="259" y1="81" x2="581" y2="81" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Grouped Package List -->
+  <text x="259" y="95" class="sans" font-size="10.5" font-weight="600" fill="#9BA3AE">Homebrew Formulae (2)</text>
+  <text x="259" y="109" class="sans" font-size="11.5" fill="#E6EDF3">ripgrep</text>
+  <text x="581" y="109" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">14.1.0 &#x2192; 14.1.1</text>
+  <text x="259" y="123" class="sans" font-size="11.5" fill="#E6EDF3">gh</text>
+  <text x="581" y="123" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">2.65.0 &#x2192; 2.67.0</text>
+
+  <text x="259" y="140" class="sans" font-size="10.5" font-weight="600" fill="#9BA3AE">npm (Global) (1)</text>
+  <text x="259" y="154" class="sans" font-size="11.5" fill="#E6EDF3">typescript</text>
+  <text x="581" y="154" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">5.7.2 &#x2192; 5.8.2</text>
+
+  <text x="259" y="171" class="sans" font-size="10.5" font-weight="600" fill="#9BA3AE">pnpm (Global) (1)</text>
+  <text x="259" y="185" class="sans" font-size="11.5" fill="#E6EDF3">pnpm</text>
+  <text x="581" y="185" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">9.15.0 &#x2192; 10.2.0</text>
+
+  <text x="259" y="202" class="sans" font-size="10.5" font-weight="600" fill="#9BA3AE">macOS System (1)</text>
+  <text x="259" y="216" class="sans" font-size="11.5" fill="#E6EDF3">macOS Sequoia 15.3.1</text>
+  <text x="581" y="216" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">installed &#x2192; 15.3.1</text>
+
+  <text x="259" y="233" class="sans" font-size="10.5" font-weight="600" fill="#9BA3AE">Mac App Store (1)</text>
+  <text x="259" y="247" class="sans" font-size="11.5" fill="#E6EDF3">Xcode</text>
+  <text x="581" y="247" class="mono" font-size="10.5" text-anchor="end" fill="#9BA3AE">16.2 &#x2192; 16.3</text>
+
+  <!-- Divider 2 -->
+  <line x1="259" y1="256" x2="581" y2="256" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Primary full-width action button -->
+  <rect x="259" y="264" width="322" height="26" rx="6" fill="#0969DA"/>
+  <rect x="268" y="271.5" width="13" height="11" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M 271 275 L 273.5 277 L 271 279 M 274.8 279 H 277.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="288" y="281" class="sans" font-size="11.5" font-weight="500" fill="#FFFFFF">Update All in Terminal</text>
+
+  <!-- Secondary per-manager button grid (adaptive 3-col matching SwiftUI LazyVGrid) -->
+  <rect x="259" y="296" width="103" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <text x="310.5" y="309.5" class="sans" font-size="10.5" text-anchor="middle" fill="#E6EDF3">Homebrew</text>
+
+  <rect x="368.5" y="296" width="103" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <text x="420" y="309.5" class="sans" font-size="10.5" text-anchor="middle" fill="#E6EDF3">npm</text>
+
+  <rect x="478" y="296" width="103" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <text x="529.5" y="309.5" class="sans" font-size="10.5" text-anchor="middle" fill="#E6EDF3">pnpm</text>
+
+  <rect x="259" y="321" width="103" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <text x="310.5" y="334.5" class="sans" font-size="10.5" text-anchor="middle" fill="#E6EDF3">macOS</text>
+
+  <rect x="368.5" y="321" width="103" height="20" rx="5" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+  <text x="420" y="334.5" class="sans" font-size="10.5" text-anchor="middle" fill="#E6EDF3">App Store</text>
+
+  <!-- Divider 3 -->
+  <line x1="259" y1="350" x2="581" y2="350" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Footer controls -->
+  <text x="259" y="372" class="sans" font-size="10.5" fill="#9BA3AE">Check interval</text>
+  <rect x="411" y="358" width="170" height="20" rx="5" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <line x1="453.5" y1="362" x2="453.5" y2="374" stroke="#30363D" stroke-width="1"/>
+  <line x1="496" y1="362" x2="496" y2="374" stroke="#30363D" stroke-width="1"/>
+  <line x1="538.5" y1="362" x2="538.5" y2="374" stroke="#30363D" stroke-width="1"/>
+  <!-- Active 4h segment -->
+  <rect x="455" y="360" width="39.5" height="16" rx="3.5" fill="#30363D" stroke="#58A6FF" stroke-width="0.75"/>
+  <text x="432.25" y="371.5" class="sans" font-size="10.5" text-anchor="middle" fill="#9BA3AE">1h</text>
+  <text x="474.75" y="371.5" class="sans" font-size="10.5" font-weight="600" text-anchor="middle" fill="#E6EDF3">4h</text>
+  <text x="517.25" y="371.5" class="sans" font-size="10.5" text-anchor="middle" fill="#9BA3AE">12h</text>
+  <text x="559.75" y="371.5" class="sans" font-size="10.5" text-anchor="middle" fill="#9BA3AE">24h</text>
+
+  <!-- Launch at Login checkbox & Quit -->
+  <rect x="259" y="387" width="12" height="12" rx="3" fill="#0969DA"/>
+  <path d="M 262 393 L 264.2 395.3 L 268.3 390.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="277" y="396.5" class="sans" font-size="10.5" fill="#E6EDF3">Launch at Login</text>
+  <text x="581" y="396.5" class="sans" font-size="10.5" text-anchor="end" fill="#9BA3AE">Quit</text>
+</svg>
